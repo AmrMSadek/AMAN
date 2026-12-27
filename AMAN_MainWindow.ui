@@ -1,0 +1,4558 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1478</width>
+    <height>821</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>0</width>
+    <height>0</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: rgb(255, 255, 255);</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="AppName">
+    <property name="geometry">
+     <rect>
+      <x>2</x>
+      <y>9</y>
+      <width>1475</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(49, 83, 103);</string>
+    </property>
+    <property name="text">
+     <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+hr { height: 1px; border-width: 0; }
+li.unchecked::marker { content: &quot;\2610&quot;; }
+li.checked::marker { content: &quot;\2612&quot;; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Segoe UI'; font-size:26pt; font-weight:700; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:14pt; color:#ffffff;&quot;&gt;AMAN V.0&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="MainTitle">
+    <property name="geometry">
+     <rect>
+      <x>352</x>
+      <y>30</y>
+      <width>693</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(49, 83, 103);</string>
+    </property>
+    <property name="text">
+     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;right&quot;&gt;&lt;span style=&quot; font-size:14pt; font-weight:700;&quot;&gt;AI-assisted Product Risk Assessment | أمان - المحاكي الذكي لتقييم مخاطر المنتجات&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="OllamaStatus">
+    <property name="geometry">
+     <rect>
+      <x>1197</x>
+      <y>30</y>
+      <width>106</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(48, 83, 103);</string>
+    </property>
+    <property name="text">
+     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; color:#315367;&quot;&gt;Ollama Connected&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+    </property>
+   </widget>
+   <widget class="QTreeWidget" name="WorkflowTree">
+    <property name="geometry">
+     <rect>
+      <x>1124</x>
+      <y>137</y>
+      <width>345</width>
+      <height>628</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QTreeWidget {
+    background-color: #315367;
+    color: white;
+    border: none;
+    outline: none;
+}
+
+QTreeWidget::item {
+    height: 55px;
+    padding-right: 10px;
+    border: none;
+}
+
+QTreeWidget::item:selected {
+    background-color: #087F83;
+    color: white;
+    border: none;
+}
+
+QTreeWidget::item:hover:!selected {
+    background-color: #40677D;
+}</string>
+    </property>
+    <column>
+     <property name="text">
+      <string>مراحل  تقييم مخاطر منتج</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Cairo</family>
+       <pointsize>18</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+     <property name="background">
+      <color>
+       <red>85</red>
+       <green>170</green>
+       <blue>255</blue>
+      </color>
+     </property>
+     <property name="icon">
+      <iconset theme="QIcon::ThemeIcon::GoDown"/>
+     </property>
+    </column>
+    <item>
+     <property name="text">
+      <string comment="0"> بيانات المنتج</string>
+     </property>
+     <property name="statusTip">
+      <string notr="true"/>
+     </property>
+     <property name="whatsThis">
+      <string notr="true"/>
+     </property>
+     <property name="font">
+      <font>
+       <family>Calibri</family>
+       <pointsize>14</pointsize>
+       <bold>true</bold>
+       <kerning>true</kerning>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+     <property name="background">
+      <brush brushstyle="NoBrush">
+       <color alpha="255">
+        <red>255</red>
+        <green>170</green>
+        <blue>255</blue>
+       </color>
+      </brush>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string> تحديد مصادر الخطر</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Calibri</family>
+       <pointsize>14</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string> تحديد الفئات المعرضة للضرر</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Calibri</family>
+       <pointsize>14</pointsize>
+       <bold>true</bold>
+       <hintingpreference>PreferNoHinting</hintingpreference>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string> سيناروهات الضرر</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Calibri</family>
+       <pointsize>14</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string> تقييم شدة الضرر</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Calibri</family>
+       <pointsize>14</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string> تقييم احتمالية حدوث الضرر</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Calibri</family>
+       <pointsize>14</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string> تحديد مستوى المخاطر</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Calibri</family>
+       <pointsize>14</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string> تقييم مستوى الثقة في القرار</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Calibri</family>
+       <pointsize>14</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string> التقرير النهائي</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Calibri</family>
+       <pointsize>14</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string> المراجعة و قياس الفاعلية</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Calibri</family>
+       <pointsize>14</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="textAlignment">
+      <set>AlignTrailing|AlignVCenter</set>
+     </property>
+    </item>
+   </widget>
+   <widget class="QPushButton" name="NewFile">
+    <property name="geometry">
+     <rect>
+      <x>1358</x>
+      <y>91</y>
+      <width>111</width>
+      <height>36</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>35</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #505050;
+    color: #FFFFFF;
+    border: 1px solid #505050;
+    border-radius: 5px;
+    padding: 6px;
+}
+QPushButton:hover {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+}
+QPushButton:pressed {
+    background-color: #075659;
+    color: #FFFFFF;
+}
+QPushButton:disabled {
+    background-color: #ACBEC8;
+    color: #FFFFFF;
+}</string>
+    </property>
+    <property name="text">
+     <string>ملف جديد</string>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::DocumentNew"/>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>20</width>
+      <height>20</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QStackedWidget" name="AssessmentPages">
+    <property name="geometry">
+     <rect>
+      <x>437</x>
+      <y>139</y>
+      <width>685</width>
+      <height>622</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(229, 229, 229);</string>
+    </property>
+    <property name="currentIndex">
+     <number>9</number>
+    </property>
+    <widget class="QWidget" name="ExposedPersons"/>
+    <widget class="QWidget" name="Hazards"/>
+    <widget class="QWidget" name="Scenarios"/>
+    <widget class="QWidget" name="Effectiveness"/>
+    <widget class="QWidget" name="Report"/>
+    <widget class="QWidget" name="Confidence"/>
+    <widget class="QWidget" name="Riskevaluation"/>
+    <widget class="QWidget" name="Likelihood"/>
+    <widget class="QWidget" name="Severity"/>
+    <widget class="QWidget" name="ProductInfo">
+     <widget class="QScrollArea" name="ProductInfo_ScrollArea">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
+      <property name="geometry">
+       <rect>
+        <x>4</x>
+        <y>-1</y>
+        <width>657</width>
+        <height>631</height>
+       </rect>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>16777172</height>
+       </size>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::RightToLeft</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(255, 255, 255);</string>
+      </property>
+      <property name="verticalScrollBarPolicy">
+       <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOn</enum>
+      </property>
+      <property name="horizontalScrollBarPolicy">
+       <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOn</enum>
+      </property>
+      <property name="sizeAdjustPolicy">
+       <enum>QAbstractScrollArea::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+      </property>
+      <widget class="QWidget" name="scrollAreaWidgetContents">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>641</width>
+         <height>1500</height>
+        </rect>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>1500</height>
+        </size>
+       </property>
+       <widget class="QLabel" name="label">
+        <property name="geometry">
+         <rect>
+          <x>310</x>
+          <y>229</y>
+          <width>277</width>
+          <height>36</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 18pt &quot;Segoe UI&quot;;
+</string>
+        </property>
+        <property name="text">
+         <string>البيانات الأساسية للمنتج</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_2">
+        <property name="geometry">
+         <rect>
+          <x>599</x>
+          <y>230</y>
+          <width>39</width>
+          <height>37</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="pixmap">
+         <pixmap>C:/Users/dr_am/.designer/backup/Icons/ProdctInfo.png</pixmap>
+        </property>
+        <property name="scaledContents">
+         <bool>true</bool>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="ProductCategory">
+        <property name="geometry">
+         <rect>
+          <x>19</x>
+          <y>295</y>
+          <width>207</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>أجهزة منزلية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>أجهزة كهربائية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>الكترونيات</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>ألعاب أطفال</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>أجهزة طبية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منتجات كيميائية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>آلات و معدات</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مواد بناء</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>أثاث</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منتجات النسيج</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>أدوات و معدات رياضية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منتجات العناية الشخصية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>اخرى (رجاء التحديد في معلومات أخرى)</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="ProductCategory_label">
+        <property name="geometry">
+         <rect>
+          <x>12</x>
+          <y>256</y>
+          <width>97</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>تصنيف المنتج</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="ProductName">
+        <property name="geometry">
+         <rect>
+          <x>307</x>
+          <y>296</y>
+          <width>203</width>
+          <height>30</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(227, 227, 227);
+color: rgb(0, 0, 0);
+border: 1px solid #ACBEC8;</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+        </property>
+       </widget>
+       <widget class="QLabel" name="ProductName_label">
+        <property name="geometry">
+         <rect>
+          <x>552</x>
+          <y>300</y>
+          <width>78</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>اسم المنتج</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="TechnicalRegulation_label">
+        <property name="geometry">
+         <rect>
+          <x>21</x>
+          <y>337</y>
+          <width>78</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>اللائحة الفنية</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="TechnicalRegulation">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>367</y>
+          <width>207</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>متوفر</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير متوفر</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مقترح</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="CustomCode_label">
+        <property name="geometry">
+         <rect>
+          <x>550</x>
+          <y>366</y>
+          <width>82</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>الرمز الجمركي</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="CustomCode">
+        <property name="geometry">
+         <rect>
+          <x>308</x>
+          <y>367</y>
+          <width>203</width>
+          <height>30</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(227, 227, 227);
+color: rgb(0, 0, 0);
+border: 1px solid #ACBEC8;</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+        </property>
+       </widget>
+       <widget class="QLabel" name="ProductLifeTime_label">
+        <property name="geometry">
+         <rect>
+          <x>530</x>
+          <y>446</y>
+          <width>97</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>العمر الفتراضي</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="ProductLifeTime">
+        <property name="geometry">
+         <rect>
+          <x>306</x>
+          <y>444</y>
+          <width>203</width>
+          <height>30</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(227, 227, 227);
+color: rgb(0, 0, 0);
+border: 1px solid #ACBEC8;</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+        </property>
+       </widget>
+       <widget class="QLabel" name="ProductDescription_label">
+        <property name="geometry">
+         <rect>
+          <x>22</x>
+          <y>414</y>
+          <width>83</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>وصف المنتج</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="ProductDescription">
+        <property name="geometry">
+         <rect>
+          <x>25</x>
+          <y>446</y>
+          <width>203</width>
+          <height>30</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(227, 227, 227);
+color: rgb(0, 0, 0);
+border: 1px solid #ACBEC8;</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_9">
+        <property name="geometry">
+         <rect>
+          <x>315</x>
+          <y>501</y>
+          <width>277</width>
+          <height>36</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 18pt &quot;Segoe UI&quot;;
+</string>
+        </property>
+        <property name="text">
+         <string>التصميم و الخصائص الفنية</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_10">
+        <property name="geometry">
+         <rect>
+          <x>605</x>
+          <y>502</y>
+          <width>39</width>
+          <height>37</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="pixmap">
+         <pixmap>C:/Users/dr_am/.designer/backup/Icons/TechnicalSpecification.png</pixmap>
+        </property>
+        <property name="scaledContents">
+         <bool>true</bool>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="Materials">
+        <property name="geometry">
+         <rect>
+          <x>451</x>
+          <y>571</y>
+          <width>187</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>معدن</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>بلاستيك</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>زجاج</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>خشب</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مطاط</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>نسيج</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>سيراميك</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مواد كيميائية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مواد مركبة</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>أخرى</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="Materials_label">
+        <property name="geometry">
+         <rect>
+          <x>459</x>
+          <y>537</y>
+          <width>97</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>المواد الأساسية</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="SmallParts">
+        <property name="geometry">
+         <rect>
+          <x>233</x>
+          <y>569</y>
+          <width>188</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>توجد أجزاء قابلة للفصل</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>توجد أجزاء غير قابلة للفصل</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="SmallParts_label">
+        <property name="geometry">
+         <rect>
+          <x>237</x>
+          <y>536</y>
+          <width>97</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>الأجزاء الصغيرة</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="ShaprEdges">
+        <property name="geometry">
+         <rect>
+          <x>451</x>
+          <y>639</y>
+          <width>186</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="ShaprEdges_label">
+        <property name="geometry">
+         <rect>
+          <x>457</x>
+          <y>606</y>
+          <width>89</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>الحواف الحادة</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="MoveableParts">
+        <property name="geometry">
+         <rect>
+          <x>16</x>
+          <y>568</y>
+          <width>183</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="MoveableParts_label">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>535</y>
+          <width>97</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>الأجزاء المتحركة</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="RiskMaterials_label">
+        <property name="geometry">
+         <rect>
+          <x>21</x>
+          <y>604</y>
+          <width>97</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>المواد الخطرة</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="ThermalElements">
+        <property name="geometry">
+         <rect>
+          <x>234</x>
+          <y>638</y>
+          <width>186</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QComboBox" name="RiskMaterials">
+        <property name="geometry">
+         <rect>
+          <x>17</x>
+          <y>637</y>
+          <width>181</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="ThermalElements_label">
+        <property name="geometry">
+         <rect>
+          <x>238</x>
+          <y>605</y>
+          <width>97</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>العناصر الحرارية</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="FlammableMaterials">
+        <property name="geometry">
+         <rect>
+          <x>452</x>
+          <y>711</y>
+          <width>187</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="SafteyMethods_label">
+        <property name="geometry">
+         <rect>
+          <x>22</x>
+          <y>676</y>
+          <width>151</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>أنظمة الحماية و السلامة</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="FlammableMaterials_label">
+        <property name="geometry">
+         <rect>
+          <x>458</x>
+          <y>678</y>
+          <width>139</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>المواد القابلة للإشتعال</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="RadiationSources_label">
+        <property name="geometry">
+         <rect>
+          <x>239</x>
+          <y>677</y>
+          <width>93</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>مصادر الإشعاع</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="SafteyMethods">
+        <property name="geometry">
+         <rect>
+          <x>18</x>
+          <y>709</y>
+          <width>182</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QComboBox" name="RadiationSources">
+        <property name="geometry">
+         <rect>
+          <x>235</x>
+          <y>710</y>
+          <width>186</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QComboBox" name="SmartSystems">
+        <property name="geometry">
+         <rect>
+          <x>231</x>
+          <y>787</y>
+          <width>188</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="SmartSystems_label">
+        <property name="geometry">
+         <rect>
+          <x>235</x>
+          <y>754</y>
+          <width>93</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>الأنظمة الذكية</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="SoftwareSystems">
+        <property name="geometry">
+         <rect>
+          <x>448</x>
+          <y>788</y>
+          <width>191</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QComboBox" name="Battery">
+        <property name="geometry">
+         <rect>
+          <x>14</x>
+          <y>786</y>
+          <width>186</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="SoftwareSystems_label">
+        <property name="geometry">
+         <rect>
+          <x>454</x>
+          <y>755</y>
+          <width>169</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>أنظمة التحكم و البرمجيات</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="Battery_label">
+        <property name="geometry">
+         <rect>
+          <x>18</x>
+          <y>753</y>
+          <width>151</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>بطاريات و اعادة الشحن</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="Mobility">
+        <property name="geometry">
+         <rect>
+          <x>234</x>
+          <y>869</y>
+          <width>185</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QComboBox" name="ProductCarry">
+        <property name="geometry">
+         <rect>
+          <x>451</x>
+          <y>870</y>
+          <width>187</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>يمكن حمله</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>لا يمكن حمله</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="Mobility_label">
+        <property name="geometry">
+         <rect>
+          <x>238</x>
+          <y>836</y>
+          <width>138</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>قابيلة نقل المنتج</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="OperatingManual_label">
+        <property name="geometry">
+         <rect>
+          <x>21</x>
+          <y>835</y>
+          <width>151</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>المواصفات التشغيلية</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="OperatingManual">
+        <property name="geometry">
+         <rect>
+          <x>17</x>
+          <y>868</y>
+          <width>182</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير موجود</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موجود</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="ProductCarry_label">
+        <property name="geometry">
+         <rect>
+          <x>457</x>
+          <y>837</y>
+          <width>139</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>قابلية حمل المنتج</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="RateOfUse">
+        <property name="geometry">
+         <rect>
+          <x>234</x>
+          <y>984</y>
+          <width>184</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>يومي</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>اسبوعي</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>شهري</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>موسمي</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>نادر الاستخدام</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QComboBox" name="PlaceOfUse">
+        <property name="geometry">
+         <rect>
+          <x>451</x>
+          <y>985</y>
+          <width>188</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منزلية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>صناعية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>تجارية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>تعليمية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مختبرات</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منشآت صحية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>أماكن عامة</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مركبات</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>أماكن خارجية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>أخرى</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="RateOfUse_label">
+        <property name="geometry">
+         <rect>
+          <x>238</x>
+          <y>951</y>
+          <width>106</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>معدل الأستخدام</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="UserTypes_label">
+        <property name="geometry">
+         <rect>
+          <x>21</x>
+          <y>950</y>
+          <width>151</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>الفئات المستخدمة</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="UserTypes">
+        <property name="geometry">
+         <rect>
+          <x>17</x>
+          <y>983</y>
+          <width>183</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>أطفال</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>بالغين</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>كبار السن</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>الجميع</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="PlaceOfUse_label">
+        <property name="geometry">
+         <rect>
+          <x>457</x>
+          <y>952</y>
+          <width>93</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>بيئة الاستخدام</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_15">
+        <property name="geometry">
+         <rect>
+          <x>319</x>
+          <y>911</y>
+          <width>277</width>
+          <height>36</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 18pt &quot;Segoe UI&quot;;
+</string>
+        </property>
+        <property name="text">
+         <string>خصائص و ظروف الاستخدام</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="TemperatureExposure_label">
+        <property name="geometry">
+         <rect>
+          <x>238</x>
+          <y>1020</y>
+          <width>178</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>التعرض للحرارة</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="WaterExposure_label">
+        <property name="geometry">
+         <rect>
+          <x>457</x>
+          <y>1021</y>
+          <width>93</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>التعرض للماء</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="DustExposure_label">
+        <property name="geometry">
+         <rect>
+          <x>21</x>
+          <y>1019</y>
+          <width>186</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>التعرض للغبار</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="WaterExposure">
+        <property name="geometry">
+         <rect>
+          <x>451</x>
+          <y>1054</y>
+          <width>188</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>لايوجد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منخفض</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>متوسط</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مرتفع</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غمر بالماء</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QComboBox" name="DustExposure">
+        <property name="geometry">
+         <rect>
+          <x>17</x>
+          <y>1052</y>
+          <width>183</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منخفض</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>متوسط</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مرتفع</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QComboBox" name="TemperatureExposure">
+        <property name="geometry">
+         <rect>
+          <x>234</x>
+          <y>1053</y>
+          <width>184</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منخفض</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>متوسط</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مرتفع</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="FlamExposure_label">
+        <property name="geometry">
+         <rect>
+          <x>240</x>
+          <y>1093</y>
+          <width>178</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>التعرض لمواد قابلة للإشتعال</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="VibrationExposure">
+        <property name="geometry">
+         <rect>
+          <x>19</x>
+          <y>1125</y>
+          <width>183</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منخفض</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>متوسط</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مرتفع</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QComboBox" name="FlamExposure">
+        <property name="geometry">
+         <rect>
+          <x>236</x>
+          <y>1126</y>
+          <width>184</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منخفض</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>متوسط</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مرتفع</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="VibrationExposure_label">
+        <property name="geometry">
+         <rect>
+          <x>23</x>
+          <y>1092</y>
+          <width>186</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>التعرض للصدمات و الاهتزازات</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="PressureExposure_label">
+        <property name="geometry">
+         <rect>
+          <x>459</x>
+          <y>1094</y>
+          <width>136</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>التعرض لضغط مرتفع</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="PressureExposure">
+        <property name="geometry">
+         <rect>
+          <x>453</x>
+          <y>1127</y>
+          <width>188</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>منخفض</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>متوسط</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>مرتفع</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="SetupRequirements_label">
+        <property name="geometry">
+         <rect>
+          <x>237</x>
+          <y>1170</y>
+          <width>178</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>متطلبات التركيب</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="StorageConditions">
+        <property name="geometry">
+         <rect>
+          <x>450</x>
+          <y>1204</y>
+          <width>188</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>ظروف عادية</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>ظروف خاصة</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="MaintenanceRequirements_label">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>1169</y>
+          <width>186</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>متطلبات الصيانة</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="MaintenanceRequirements">
+        <property name="geometry">
+         <rect>
+          <x>16</x>
+          <y>1202</y>
+          <width>183</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>لا يتطلب</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>صيانة بواسطة المستخدم</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>صيانة بواسطة مختص أو المصنع</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="StorageConditions_label">
+        <property name="geometry">
+         <rect>
+          <x>456</x>
+          <y>1171</y>
+          <width>136</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>ظروف التخزين</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="SetupRequirements">
+        <property name="geometry">
+         <rect>
+          <x>233</x>
+          <y>1203</y>
+          <width>184</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>لا يتطلب تركيبا</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>تركيب بواسطة المستخدم</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>تركيب بواسطة مختص</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLabel" name="ForbidenUse_label">
+        <property name="geometry">
+         <rect>
+          <x>458</x>
+          <y>1251</y>
+          <width>136</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>امكانية سوء الاستخدام</string>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="ForbidenUse">
+        <property name="geometry">
+         <rect>
+          <x>452</x>
+          <y>1284</y>
+          <width>188</width>
+          <height>33</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color:#e3e3e3;
+    color: #18394A;
+    border: 1px solid #ACBEC8;
+    border-radius: 5px;
+    padding: 5px;
+}
+QComboBox:hover {
+    border: 1px solid #087F83;
+}
+QComboBox:focus {
+    border: 2px solid #087F83;
+}
+QComboBox QAbstractItemView {
+    background-color: #e3e3e3;
+	color: #18394A;
+    border: 1px solid #ACBEC8;
+    selection-background-color: #9a9a9a;
+    selection-color: #9a9a9a;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    background-color: #e3e3e3;
+    color: #18394A;
+    min-height: 25px;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #087F83;
+    color: #18394A;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #087F83;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>غير محدد</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير معرف</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>غير محتمل</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>محتمل</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QLineEdit" name="ForbidenUseDesc">
+        <property name="geometry">
+         <rect>
+          <x>28</x>
+          <y>1282</y>
+          <width>398</width>
+          <height>34</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(227, 227, 227);
+color: rgb(0, 0, 0);
+border: 1px solid #ACBEC8;</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+        </property>
+       </widget>
+       <widget class="QLabel" name="ForbidenUseDesc_label">
+        <property name="geometry">
+         <rect>
+          <x>247</x>
+          <y>1249</y>
+          <width>176</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>وصف سوء الاستخدام ان وجد</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_16">
+        <property name="geometry">
+         <rect>
+          <x>314</x>
+          <y>1329</y>
+          <width>277</width>
+          <height>36</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 18pt &quot;Segoe UI&quot;;
+</string>
+        </property>
+        <property name="text">
+         <string>معلومات اضافية</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="AdditionalInfo_label">
+        <property name="geometry">
+         <rect>
+          <x>456</x>
+          <y>1378</y>
+          <width>176</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+        </property>
+        <property name="text">
+         <string>معلومات اضافية</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="AdditionalInfo">
+        <property name="geometry">
+         <rect>
+          <x>13</x>
+          <y>1378</y>
+          <width>512</width>
+          <height>34</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(227, 227, 227);
+color: rgb(0, 0, 0);
+border: 1px solid #ACBEC8;</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_17">
+        <property name="geometry">
+         <rect>
+          <x>599</x>
+          <y>916</y>
+          <width>39</width>
+          <height>37</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="pixmap">
+         <pixmap>C:/Users/dr_am/.designer/backup/Icons/Operating conditions clipboard icon.png</pixmap>
+        </property>
+        <property name="scaledContents">
+         <bool>true</bool>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_18">
+        <property name="geometry">
+         <rect>
+          <x>596</x>
+          <y>1333</y>
+          <width>39</width>
+          <height>37</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="pixmap">
+         <pixmap>C:/Users/dr_am/.designer/backup/Icons/AdditionalInfo.png</pixmap>
+        </property>
+        <property name="scaledContents">
+         <bool>true</bool>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_19">
+        <property name="geometry">
+         <rect>
+          <x>376</x>
+          <y>7</y>
+          <width>214</width>
+          <height>36</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(0, 0, 0);
+font: 18pt &quot;Segoe UI&quot;;
+</string>
+        </property>
+        <property name="text">
+         <string>صورة و وثائق المنتج</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="RemoveProductImage">
+        <property name="geometry">
+         <rect>
+          <x>160</x>
+          <y>152</y>
+          <width>120</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>120</width>
+          <height>35</height>
+         </size>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::LeftToRight</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #ACBEC8;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font: bold 10pt &quot;Segoe UI&quot;;
+}
+QPushButton:hover {
+    background-color: #FCE8E8;
+    border-color: #D9534F;
+    color: #D9534F;
+}
+QPushButton:pressed {
+    background-color: #D9534F;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <property name="text">
+         <string>حذف صورة</string>
+        </property>
+        <property name="icon">
+         <iconset theme="QIcon::ThemeIcon::EditClear"/>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>18</width>
+          <height>18</height>
+         </size>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="AddProductImage">
+        <property name="geometry">
+         <rect>
+          <x>159</x>
+          <y>90</y>
+          <width>125</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>125</width>
+          <height>35</height>
+         </size>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::LeftToRight</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font: bold 10pt &quot;Segoe UI&quot;;
+}
+QPushButton:hover {
+    background-color: #096C70;
+}
+QPushButton:pressed {
+    background-color: #075659;
+}</string>
+        </property>
+        <property name="text">
+         <string>اضافة صورة</string>
+        </property>
+        <property name="icon">
+         <iconset theme="camera-photo"/>
+        </property>
+       </widget>
+       <widget class="QLabel" name="ProductImage">
+        <property name="geometry">
+         <rect>
+          <x>6</x>
+          <y>55</y>
+          <width>148</width>
+          <height>163</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(227, 227, 227);
+color: rgb(0, 0, 0);
+border: 1px solid #ACBEC8;</string>
+        </property>
+        <property name="text">
+         <string>لم يتم اضافة صورة</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_20">
+        <property name="geometry">
+         <rect>
+          <x>597</x>
+          <y>10</y>
+          <width>39</width>
+          <height>37</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="pixmap">
+         <pixmap>C:/Users/dr_am/.designer/backup/Icons/Product photo and document icon.png</pixmap>
+        </property>
+        <property name="scaledContents">
+         <bool>true</bool>
+        </property>
+       </widget>
+       <widget class="QListWidget" name="ProductDocumentsList">
+        <property name="geometry">
+         <rect>
+          <x>295</x>
+          <y>57</y>
+          <width>183</width>
+          <height>168</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(227, 227, 227);
+color: rgb(0, 0, 0);</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="AddProductDocument">
+        <property name="geometry">
+         <rect>
+          <x>482</x>
+          <y>87</y>
+          <width>125</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>125</width>
+          <height>35</height>
+         </size>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::LeftToRight</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font: bold 10pt &quot;Segoe UI&quot;;
+}
+QPushButton:hover {
+    background-color: #096C70;
+}
+QPushButton:pressed {
+    background-color: #075659;
+}</string>
+        </property>
+        <property name="text">
+         <string>اضافة وثائق </string>
+        </property>
+        <property name="icon">
+         <iconset theme="QIcon::ThemeIcon::ListAdd"/>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="RemoveProductDocument">
+        <property name="geometry">
+         <rect>
+          <x>484</x>
+          <y>153</y>
+          <width>120</width>
+          <height>41</height>
+         </rect>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>120</width>
+          <height>35</height>
+         </size>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::LeftToRight</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #ACBEC8;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font: bold 10pt &quot;Segoe UI&quot;;
+}
+QPushButton:hover {
+    background-color: #FCE8E8;
+    border-color: #D9534F;
+    color: #D9534F;
+}
+QPushButton:pressed {
+    background-color: #D9534F;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <property name="text">
+         <string>حذف وثائق</string>
+        </property>
+        <property name="icon">
+         <iconset theme="QIcon::ThemeIcon::EditClear"/>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>18</width>
+          <height>18</height>
+         </size>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="FileName">
+        <property name="geometry">
+         <rect>
+          <x>7</x>
+          <y>12</y>
+          <width>361</width>
+          <height>30</height>
+         </rect>
+        </property>
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::RightToLeft</enum>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: rgb(227, 227, 227);
+color: rgb(0, 0, 0);
+border: 1px solid #ACBEC8;</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+        </property>
+        <property name="placeholderText">
+         <string>اسم الملف</string>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QLabel" name="label_21">
+    <property name="geometry">
+     <rect>
+      <x>371</x>
+      <y>118</y>
+      <width>65</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="pixmap">
+     <pixmap>Icons/AMAN-logo_small.png</pixmap>
+    </property>
+    <property name="scaledContents">
+     <bool>true</bool>
+    </property>
+   </widget>
+   <widget class="QTextBrowser" name="AIResponse">
+    <property name="geometry">
+     <rect>
+      <x>8</x>
+      <y>191</y>
+      <width>422</width>
+      <height>368</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QTextBrowser {
+    background-color: #EDF2F5;
+    color: #18394A;
+    border: 1px solid #CEDBE2;
+    border-radius: 6px;
+    padding: 8px;
+    font: 11pt &quot;Segoe UI&quot;;
+}</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="AskAMAN">
+    <property name="geometry">
+     <rect>
+      <x>9</x>
+      <y>621</y>
+      <width>417</width>
+      <height>84</height>
+     </rect>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::RightToLeft</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLineEdit {
+    background-color: #EDF2F5;
+    color: #18394A;
+    border: 1px solid #CEDBE2;
+    border-radius: 6px;
+    padding: 8px;
+    font: 11pt &quot;Segoe UI&quot;;
+}
+QLineEdit:focus {
+    background-color: #FFFFFF;
+    border: 1px solid #087F83;
+}</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+    </property>
+    <property name="placeholderText">
+     <string>اسأل أمان .....</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="SendMessage">
+    <property name="geometry">
+     <rect>
+      <x>306</x>
+      <y>710</y>
+      <width>125</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>125</width>
+      <height>35</height>
+     </size>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font: bold 10pt &quot;Segoe UI&quot;;
+}
+QPushButton:hover {
+    background-color: #096C70;
+}
+QPushButton:pressed {
+    background-color: #075659;
+}</string>
+    </property>
+    <property name="text">
+     <string>ارسال رسالة </string>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::MailMarkRead"/>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_22">
+    <property name="geometry">
+     <rect>
+      <x>230</x>
+      <y>118</y>
+      <width>142</width>
+      <height>68</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel {
+    background-color: #315367;
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 10px;
+    font: bold 14pt &quot;Segoe UI&quot;;
+}</string>
+    </property>
+    <property name="text">
+     <string>المساعد الذكي   أمان</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignmentFlag::AlignCenter</set>
+    </property>
+    <property name="wordWrap">
+     <bool>true</bool>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="LoadFile">
+    <property name="geometry">
+     <rect>
+      <x>1238</x>
+      <y>90</y>
+      <width>111</width>
+      <height>36</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>35</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #505050;
+    color: #FFFFFF;
+    border: 1px solid #505050;
+    border-radius: 5px;
+    padding: 6px;
+}
+QPushButton:hover {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+}
+QPushButton:pressed {
+    background-color: #075659;
+    color: #FFFFFF;
+}
+QPushButton:disabled {
+    background-color: #ACBEC8;
+    color: #FFFFFF;
+}</string>
+    </property>
+    <property name="text">
+     <string>تحميل ملف</string>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::DocumentOpen"/>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>20</width>
+      <height>20</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="SaveFile">
+    <property name="geometry">
+     <rect>
+      <x>998</x>
+      <y>91</y>
+      <width>111</width>
+      <height>36</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>35</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #505050;
+    color: #FFFFFF;
+    border: 1px solid #505050;
+    border-radius: 5px;
+    padding: 6px;
+}
+QPushButton:hover {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+}
+QPushButton:pressed {
+    background-color: #075659;
+    color: #FFFFFF;
+}
+QPushButton:disabled {
+    background-color: #ACBEC8;
+    color: #FFFFFF;
+}</string>
+    </property>
+    <property name="text">
+     <string>حفظ</string>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::DocumentSave"/>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>20</width>
+      <height>20</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="GenerateReport">
+    <property name="geometry">
+     <rect>
+      <x>878</x>
+      <y>92</y>
+      <width>111</width>
+      <height>36</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>35</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #505050;
+    color: #FFFFFF;
+    border: 1px solid #505050;
+    border-radius: 5px;
+    padding: 6px;
+}
+QPushButton:hover {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+}
+QPushButton:pressed {
+    background-color: #075659;
+    color: #FFFFFF;
+}
+QPushButton:disabled {
+    background-color: #ACBEC8;
+    color: #FFFFFF;
+}</string>
+    </property>
+    <property name="text">
+     <string>اصدار تقرير</string>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::MailMessageNew"/>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>20</width>
+      <height>20</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="AddRAG">
+    <property name="geometry">
+     <rect>
+      <x>576</x>
+      <y>94</y>
+      <width>111</width>
+      <height>36</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>35</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #505050;
+    color: #FFFFFF;
+    border: 1px solid #505050;
+    border-radius: 5px;
+    padding: 6px;
+}
+QPushButton:hover {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+}
+QPushButton:pressed {
+    background-color: #075659;
+    color: #FFFFFF;
+}
+QPushButton:disabled {
+    background-color: #ACBEC8;
+    color: #FFFFFF;
+}</string>
+    </property>
+    <property name="text">
+     <string>اضافة  (RAG)</string>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::DocumentOpen"/>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>20</width>
+      <height>20</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="SaveFileAs">
+    <property name="geometry">
+     <rect>
+      <x>1117</x>
+      <y>90</y>
+      <width>111</width>
+      <height>36</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>35</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #505050;
+    color: #FFFFFF;
+    border: 1px solid #505050;
+    border-radius: 5px;
+    padding: 6px;
+}
+QPushButton:hover {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+}
+QPushButton:pressed {
+    background-color: #075659;
+    color: #FFFFFF;
+}
+QPushButton:disabled {
+    background-color: #ACBEC8;
+    color: #FFFFFF;
+}</string>
+    </property>
+    <property name="text">
+     <string>حفظ بأسم </string>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::DocumentSaveAs"/>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>20</width>
+      <height>20</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QLabel" name="AIModelStatus">
+    <property name="geometry">
+     <rect>
+      <x>111</x>
+      <y>30</y>
+      <width>124</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel {
+    background-color: #E0F2E9;
+    color: #21696E;
+    border-radius: 5px;
+    padding: 7px;
+    font: 10pt &quot;Segoe UI&quot;;
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="ReviewData">
+    <property name="geometry">
+     <rect>
+      <x>247</x>
+      <y>563</y>
+      <width>179</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>125</width>
+      <height>35</height>
+     </size>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font: bold 10pt &quot;Segoe UI&quot;;
+}
+QPushButton:hover {
+    background-color: #096C70;
+}
+QPushButton:pressed {
+    background-color: #075659;
+}</string>
+    </property>
+    <property name="text">
+     <string>مراجعة ذكية للبيانات</string>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::SystemSearch"/>
+    </property>
+   </widget>
+   <widget class="QListWidget" name="LearningSourcesList">
+    <property name="geometry">
+     <rect>
+      <x>7</x>
+      <y>118</y>
+      <width>215</width>
+      <height>70</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(227, 227, 227);
+color: rgb(0, 0, 0);</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="ProductCategory_label_2">
+    <property name="geometry">
+     <rect>
+      <x>7</x>
+      <y>86</y>
+      <width>218</width>
+      <height>22</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">color: rgb(0, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;
+font: 11pt &quot;Segoe UI&quot;;</string>
+    </property>
+    <property name="text">
+     <string>مراجع منهجية المساعد الذكي (RAG)</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="RemoveRAG">
+    <property name="geometry">
+     <rect>
+      <x>462</x>
+      <y>93</y>
+      <width>111</width>
+      <height>36</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>35</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #505050;
+    color: #FFFFFF;
+    border: 1px solid #505050;
+    border-radius: 5px;
+    padding: 6px;
+}
+QPushButton:hover {
+    background-color: #087F83;
+    color: #FFFFFF;
+    border: 1px solid #087F83;
+}
+QPushButton:pressed {
+    background-color: #075659;
+    color: #FFFFFF;
+}
+QPushButton:disabled {
+    background-color: #ACBEC8;
+    color: #FFFFFF;
+}</string>
+    </property>
+    <property name="text">
+     <string>حذف  (RAG)</string>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::EditClear"/>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>20</width>
+      <height>20</height>
+     </size>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1478</width>
+     <height>33</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
